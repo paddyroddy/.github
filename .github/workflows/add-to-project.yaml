@@ -5,16 +5,15 @@ on:
   issues:
     types:
       - opened
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types:
       - opened
 
 jobs:
   add-issue-to-project:
+    if: ${{ !github.event.pull_request.head.repo.fork }}
     permissions:
       contents: read
-      issues: read
-      pull-requests: read
     runs-on: ubuntu-slim
     steps:
       - name: Checkout source
