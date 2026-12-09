@@ -18,7 +18,7 @@ jobs:
 ```
 
 where `x` is the `major` version of the action. Pull requests from forks are
-skipped, as they don't have access to the `PROJECT_PAT` secret. If a different
+skipped, as they do not have access to the `PROJECT_PAT` secret. If a different
 project board is to be targeted, then the `project-url` input can be used and
 the above modified to:
 
