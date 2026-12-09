@@ -5,9 +5,8 @@ This action can be used in the following manner:
 ```yaml
 jobs:
   add-issue-to-project:
-    permissions:
-      issues: read
-      pull-requests: read
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    permissions: {}
     runs-on: ubuntu-slim
     steps:
       # yamllint disable-line rule:line-length
@@ -18,16 +17,16 @@ jobs:
           project-token: ${{ env.PROJECT_TOKEN }}
 ```
 
-where `x` is the `major` version of the action. If a different project board is
-to be targeted, then the `project-url` input can be used and the above modified
-to:
+where `x` is the `major` version of the action. Pull requests from forks are
+skipped, as they don't have access to the `PROJECT_PAT` secret. If a different
+project board is to be targeted, then the `project-url` input can be used and
+the above modified to:
 
 ```yaml
 jobs:
   add-issue-to-project:
-    permissions:
-      issues: read
-      pull-requests: read
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    permissions: {}
     runs-on: ubuntu-slim
     steps:
       # yamllint disable-line rule:line-length
